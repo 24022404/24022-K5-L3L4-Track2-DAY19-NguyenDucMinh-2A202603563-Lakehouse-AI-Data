@@ -147,15 +147,6 @@ def markdown(text, source, key):
 
 def demo():
     note = '<p class="notice">Minh họa trong trình duyệt, không chạy bài Python và không tạo bằng chứng nộp bài. Kết quả kiểm chứng phải lấy từ code và pytest của bạn.</p>'
-    if DAY == 18:
-        return '''<h1>Crash rồi replay: dữ liệu thay đổi ra sao?</h1>
-<p>Chọn thời điểm consumer dừng sau khi đã ghi sink nhưng chưa commit offset. Khi chạy lại, các thông điệp chưa commit được xử lý lại từ đầu. So sánh merge và append với cùng dữ liệu CDC được cấp.</p>
-<div class="flow" aria-label="Luồng xử lý"><div><b>1. Đọc CDC</b><span>Nhận thông điệp chưa commit</span></div><div><b>2. Ghi sink</b><span>Merge hoặc append</span></div><div><b>3. Tiêm crash</b><span>Chưa commit offset</span></div><div><b>4. Replay</b><span>Đọc lại từ offset cũ</span></div></div>
-<div class="controls"><label for="crash-after">Crash sau <output id="crash-value">4</output> thông điệp<input id="crash-after" type="range" min="1" max="14" value="4"></label></div>
-<div class="metrics" aria-live="polite"><div class="metric"><small>Merge sau replay · số dòng</small><strong id="merge-count">5</strong><span id="merge-cod">2.650.000 đồng</span></div><div class="metric"><small>Append không crash · số dòng</small><strong id="baseline-count">12</strong><span id="baseline-cod">7.850.000 đồng</span></div><div class="metric"><small>Append sau replay · số dòng</small><strong id="append-count">16</strong><span id="append-cod">10.900.000 đồng</span></div></div>
-<p id="replay-note">Replay 4 thông điệp làm append tăng 4 dòng.</p>
-<h2>Cần đọc kết quả thế nào?</h2><p>Append không crash đã khác merge vì nó giữ lịch sử cập nhật và không xóa dòng cũ. Phần tăng thêm sau replay phải so với append không crash, không quy toàn bộ chênh lệch so với merge cho crash.</p>
-<p>Trong bài Python, còn phải so SHA-256 và commit offset đúng thời điểm. Mô phỏng này chỉ minh họa số dòng và tổng COD; không thay thế kiểm tra đó.</p>''' + note
     return '''<h1>Xóa khỏi phiên bản hiện tại chưa phải xóa file</h1>
 <p>Chunk thu hồi nằm trong một file riêng. Đi theo bốn giai đoạn để phân biệt khả năng đọc từ latest, từ snapshot cũ qua catalog hiện hành và sự tồn tại của file vật lý.</p>
 <div class="phase-buttons" role="group" aria-label="Giai đoạn xóa"><button type="button" data-phase="0" aria-pressed="false">1. Trước delete</button><button type="button" data-phase="1" aria-pressed="true">2. Logical delete</button><button type="button" data-phase="2" aria-pressed="false">3. Expire snapshot</button><button type="button" data-phase="3" aria-pressed="false">4. Cleanup</button></div>
@@ -175,10 +166,8 @@ def main():
         provenance = f'<div class="source">Nội dung từ <a href="../../{escape(relative, quote=True)}">{escape(relative)}</a></div>' if relative else ''
         articles.append(f'<article class="page" id="{key}" data-title="{escape(title, quote=True)}">{provenance}{content}<p class="page-end">Lab {DAY} · Hướng dẫn offline · Các ô checklist chỉ giúp tự theo dõi, không xác nhận điểm.</p></article>')
     data = {"day":DAY}
-    if DAY == 18:
-        data["events"] = [json.loads(line) for line in (ROOT/"lab/raw-data/logix_cod_events.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     encoded = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    label = "Data Pipelines" if DAY == 18 else "Lakehouse & AI Data"
+    label = 'Lakehouse & AI Data'
     navigation = "\n".join(nav)
     sections = "\n".join(articles)
     html = f'''<!doctype html>

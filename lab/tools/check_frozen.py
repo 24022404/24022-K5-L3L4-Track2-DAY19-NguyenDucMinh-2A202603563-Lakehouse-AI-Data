@@ -7,7 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
-LOCKED_PATHS = ('docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'lab/config/pytest.ini', 'lab/config/requirements.txt', 'lab/raw-data/logix_corpus_v1.json', 'lab/raw-data/logix_corpus_v2_update.json', 'lab/raw-data/logix_recalled_chunk.json', 'lab/src/lakehouse_engine.py', 'lab/tests/autograder/test_lab.py', 'lab/tests/conftest.py', 'lab/tests/test_edge_cases.py', 'lab/tests/test_frozen.py', 'lab/tools/build_guide.py', 'lab/tools/check_frozen.py', 'lab/tools/test_lab.py')
+LOCKED_PATHS = ('docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'lab/config/pytest.ini', 'lab/config/requirements.txt', 'lab/raw-data/logix_corpus_v1.json', 'lab/raw-data/logix_corpus_v2_update.json', 'lab/raw-data/logix_recalled_chunk.json', 'lab/src/lakehouse_engine.py', 'lab/tests/autograder/test_lab.py', 'lab/tests/conftest.py', 'lab/tests/test_content_scope.py', 'lab/tests/test_edge_cases.py', 'lab/tests/test_frozen.py', 'lab/tools/build_guide.py', 'lab/tools/check_frozen.py', 'lab/tools/test_lab.py')
 
 
 def verify(root: Path | None = None) -> dict:
