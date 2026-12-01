@@ -2,14 +2,14 @@
 
 > **Thời lượng Lab:** `15:45 – 17:35` (110 phút) — Thứ Năm 03/12, Phòng H201 & H202
 > **Cấu trúc thời gian:** **Core Tasks (M1–M5): ≤ 95 phút (Bắt buộc để Pass)** · **Setup: 2 phút · Buffer tự kiểm tra: 13 phút** · **Stretch Task (S1): Nâng cấp Iceberg v2 → v3 & đối chiếu DuckDB SQL**
-> **Bài cá nhân. File bài làm chính:** `src/template.py` (không sửa `lakehouse_engine.py`) · **Notebook tương tác:** `src/lab19_lakehouse_walkthrough.ipynb`
+> **Bài cá nhân. File bài làm chính:** `lab/src/template.py` (không sửa `lakehouse_engine.py`) · **Notebook tương tác:** `lab/src/lab19_lakehouse_walkthrough.ipynb`
 > **Lưu ý Zero-Key:** Bài demo Google Cloud Skills Boost **`GSP1040`** (BigLake) lúc `15:05–15:20` chỉ dành cho **Giảng viên trình diễn trực tiếp**; bạn **KHÔNG cần tài khoản Google Cloud hay bất kỳ API key nào** để hoàn thành LAB 19 và chạy các test core và stretch trên laptop!
 
 ---
 
 ## Bước 0 — Bắt đầu từ root (2 phút)
 
-Root là thư mục chứa README.md, src, autograder và raw-data. Cài dependency bằng `python -m pip install -r config/requirements.txt`, chạy `python src/template.py`, rồi chạy `python tools/test_lab.py tests/autograder -q`. Smoke phải không crash; 10 test chức năng ban đầu chưa đạt vì TODO chưa được làm. Không dùng kết quả mẫu của đề làm bằng chứng đã chạy.
+Root là thư mục chứa README.md, docs, lab và report. Cài dependency bằng `python -m pip install -r lab/config/requirements.txt`, chạy `python lab/src/template.py`, rồi chạy `python lab/tools/test_lab.py lab/tests/autograder -q`. Smoke phải không crash; 10 test chức năng ban đầu chưa đạt vì TODO chưa được làm. Không dùng kết quả mẫu của đề làm bằng chứng đã chạy.
 
 ## Milestone 1 (CORE · 25 phút · 15:47–16:12 · TRỌNG TÂM #1): Time-Travel Proof & Run Manifest
 
@@ -31,7 +31,7 @@ Tái hiện sự cố trả lời sai chính sách COD của Trợ lý Vận hà
 
 ### Kiểm chứng Milestone 1
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m1" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m1" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -55,7 +55,7 @@ Chứng minh rạch ròi vai trò Control Plane của Catalog: đọc trực ti�
 
 ### Kiểm chứng Milestone 2
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m2" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m2" -v
 ```
 Kỳ vọng: **1/1 PASSED**.
 
@@ -84,7 +84,7 @@ Chứng minh bằng `Path.exists()` trên ổ đĩa thực tế rằng `DELETE` 
 
 ### Kiểm chứng Milestone 3
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m3" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m3" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -113,7 +113,7 @@ Chứng minh khi sửa 1 trong 4 tài liệu (chỉ 2 trong 8 chunks đổi `con
 
 ### Kiểm chứng Milestone 4
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m4" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m4" -v
 ```
 Kỳ vọng: **2/2 PASSED**.
 
@@ -131,7 +131,7 @@ Tổ chức bảng theo phân vùng `bucket(4, depot_id)` và `truncate(2, regio
 
 ### Kiểm chứng Milestone 5
 ```bash
-python tools/test_lab.py tests/autograder/test_lab.py -k "m5" -v
+python lab/tools/test_lab.py lab/tests/autograder/test_lab.py -k "m5" -v
 ```
 Kỳ vọng: **1/1 PASSED**.
 
@@ -148,9 +148,9 @@ Kỳ vọng: **1/1 PASSED**.
 
 ### Tổng kiểm tra toàn bộ LAB 19 (17:22–17:35 Buffer (13 phút))
 ```bash
-python tools/test_lab.py tests/autograder/ -m "not stretch" -v
+python lab/tools/test_lab.py lab/tests/autograder/ -m "not stretch" -v
 ```
-**Đích đến core:** 8 test autograder đạt với `python tools/test_lab.py tests/autograder -m "not stretch" -q`. Stretch tùy chọn có 2 test riêng qua `python tools/test_lab.py tests/autograder -m stretch -q`; bỏ qua stretch không chặn 100 điểm core. Chạy lại `lab19_lakehouse_walkthrough.ipynb` nếu muốn xem báo cáo trực quan trước giờ Live Verification lúc `17:35`.
+**Đích đến core:** 8 test autograder đạt với `python lab/tools/test_lab.py lab/tests/autograder -m "not stretch" -q`. Stretch tùy chọn có 2 test riêng qua `python lab/tools/test_lab.py lab/tests/autograder -m stretch -q`; bỏ qua stretch không chặn 100 điểm core. Chạy lại `lab19_lakehouse_walkthrough.ipynb` nếu muốn xem báo cáo trực quan trước giờ Live Verification lúc `17:35`.
 
 
 ## Lưu bằng chứng và hoàn tất bài nộp
@@ -160,34 +160,34 @@ python tools/test_lab.py tests/autograder/ -m "not stretch" -v
 PowerShell:
 
 ```powershell
-python tools/test_lab.py tests/autograder -q -m "not stretch" 2>&1 | Tee-Object -FilePath results/pytest-core.txt
-python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q 2>&1 | Tee-Object -FilePath results/pytest-edge.txt
+python lab/tools/test_lab.py lab/tests/autograder -q -m "not stretch" 2>&1 | Tee-Object -FilePath lab/results/pytest-core.txt
+python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -q 2>&1 | Tee-Object -FilePath lab/results/pytest-edge.txt
 ```
 
 Bash:
 
 ```bash
 set -o pipefail
-python tools/test_lab.py tests/autograder -q -m "not stretch" 2>&1 | tee results/pytest-core.txt
-python tools/test_lab.py tests/test_edge_cases.py tests/test_frozen.py -q 2>&1 | tee results/pytest-edge.txt
+python lab/tools/test_lab.py lab/tests/autograder -q -m "not stretch" 2>&1 | tee lab/results/pytest-core.txt
+python lab/tools/test_lab.py lab/tests/test_edge_cases.py lab/tests/test_frozen.py -q 2>&1 | tee lab/results/pytest-edge.txt
 ```
 
 Đọc summary và exit code; Tee-Object/tee chỉ lưu output, không biến test lỗi thành đạt. Khi chọn test không khớp sẽ có deselected, không phải minh chứng đã hoàn thành milestone.
 
 ### Giữ manifest do M1 tạo ra
 
-Từ root chạy lệnh sau sau khi hoàn thiện M1. Warehouse được tạo trong thư mục tạm, manifest được sao chép nguyên trạng từ kết quả chạy vào results:
+Từ root chạy lệnh sau sau khi hoàn thiện M1. Warehouse được tạo trong thư mục tạm, manifest được sao chép nguyên trạng từ kết quả chạy vào lab/results:
 
 ```bash
-python -c "import sys,tempfile,shutil; from pathlib import Path; sys.path.insert(0,'src'); import template; result=template.run_time_travel_proof(Path(tempfile.mkdtemp(prefix='lab19_'))); shutil.copyfile(result['manifest_path'],'results/run_manifest.json')"
+python -c "import sys,tempfile,shutil; from pathlib import Path; sys.path.insert(0,'lab/src'); import template; result=template.run_time_travel_proof(Path(tempfile.mkdtemp(prefix='lab19_'))); shutil.copyfile(result['manifest_path'],'lab/results/run_manifest.json')"
 ```
 
-Nếu dùng notebook, mở src/lab19_lakehouse_walkthrough.ipynb bằng kernel đã cài requirements, chạy từ đầu và kiểm tra từng kết quả. Các cell core chạy riêng với stretch; chạy lại kernel tạo warehouse tạm mới. Không nộp output chưa chạy hoặc output chứa đường dẫn/thông tin riêng không cần thiết.
+Nếu dùng notebook, mở lab/src/lab19_lakehouse_walkthrough.ipynb bằng kernel đã cài requirements, chạy từ đầu và kiểm tra từng kết quả. Các cell core chạy riêng với stretch; chạy lại kernel tạo warehouse tạm mới. Không nộp output chưa chạy hoặc output chứa đường dẫn/thông tin riêng không cần thiết.
 
-Xem [SUBMISSION.md](../SUBMISSION.md) để đặt tên repo/báo cáo và nộp link LMS; [RUBRIC.md](../RUBRIC.md) quyết định điểm, [RULES.md](../RULES.md) quy định AI và bằng chứng. Hạn nộp 23:59 GMT+7 ngày lab; kiểm tra tại lớp đến 18:00 không thay deadline nộp.
+Xem [docs/SUBMISSION.md](SUBMISSION.md) để đặt tên repo/báo cáo và nộp link LMS; [docs/RUBRIC.md](RUBRIC.md) quyết định điểm, [docs/RULES.md](RULES.md) quy định AI và bằng chứng. Hạn nộp 23:59 GMT+7 ngày lab; kiểm tra tại lớp đến 18:00 không thay deadline nộp.
 
 ## Đọc hướng dẫn offline và kiểm tra file khóa
 
 Mở [bản HTML](guide/index.html) trực tiếp trên máy, giữ ba file trong guide cùng nhau. Bản HTML có mục lục, tìm nội dung tiếng Việt có/không dấu, sáng/tối, sao chép lệnh, checklist tự theo dõi, mô phỏng và chế độ in. Các mô phỏng chỉ giải thích khái niệm, không chạy code bài làm hoặc tạo log nộp.
 
-Trước khi bắt đầu và trước khi nộp, chạy `python tools/check_frozen.py`. Kết quả FROZEN OK phải có đủ số file được khóa; nếu CHANGED/MISSING/INVALID, khôi phục từ bản đề và báo TA nếu cần. Không sửa config/FROZEN.sha256. Pytest cũng kiểm trước khi thu thập test, nên lỗi FROZEN phải được xử lý trước khi xem lỗi TODO. Quy định điểm 0 khi sửa file khóa để thay đổi phép chấm nằm trong [RULES.md](../RULES.md).
+Trước khi bắt đầu và trước khi nộp, chạy `python lab/tools/check_frozen.py`. Kết quả FROZEN OK phải có đủ số file được khóa; nếu CHANGED/MISSING/INVALID, khôi phục từ bản đề và báo TA nếu cần. Không sửa lab/config/FROZEN.sha256. Pytest cũng kiểm trước khi thu thập test, nên lỗi FROZEN phải được xử lý trước khi xem lỗi TODO. Quy định điểm 0 khi sửa file khóa để thay đổi phép chấm nằm trong [docs/RULES.md](RULES.md).

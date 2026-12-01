@@ -7,22 +7,22 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
-LOCKED_PATHS = ('config/pytest.ini', 'config/requirements.txt', 'docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'raw-data/logix_corpus_v1.json', 'raw-data/logix_corpus_v2_update.json', 'raw-data/logix_recalled_chunk.json', 'src/lakehouse_engine.py', 'tests/autograder/test_lab.py', 'tests/conftest.py', 'tests/test_edge_cases.py', 'tests/test_frozen.py', 'tools/build_guide.py', 'tools/check_frozen.py', 'tools/test_lab.py')
+LOCKED_PATHS = ('docs/guide/app.js', 'docs/guide/index.html', 'docs/guide/styles.css', 'lab/config/pytest.ini', 'lab/config/requirements.txt', 'lab/raw-data/logix_corpus_v1.json', 'lab/raw-data/logix_corpus_v2_update.json', 'lab/raw-data/logix_recalled_chunk.json', 'lab/src/lakehouse_engine.py', 'lab/tests/autograder/test_lab.py', 'lab/tests/conftest.py', 'lab/tests/test_edge_cases.py', 'lab/tests/test_frozen.py', 'lab/tools/build_guide.py', 'lab/tools/check_frozen.py', 'lab/tools/test_lab.py')
 
 
 def verify(root: Path | None = None) -> dict:
-    root = (root or Path(__file__).resolve().parent.parent).resolve()
-    manifest = root / "config/FROZEN.sha256"
+    root = (root or Path(__file__).resolve().parents[2]).resolve()
+    manifest = root / "lab/config/FROZEN.sha256"
     issues = []
     entries = {}
     try:
         lines = manifest.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeError) as error:
-        return {"checked": 0, "issues": [{"status": "INVALID", "path": "config/FROZEN.sha256", "reason": str(error)}]}
+        return {"checked": 0, "issues": [{"status": "INVALID", "path": "lab/config/FROZEN.sha256", "reason": str(error)}]}
     for number, line in enumerate(lines, 1):
         match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
         if not match:
-            issues.append({"status": "INVALID", "path": "config/FROZEN.sha256", "reason": f"Malformed line {number}"})
+            issues.append({"status": "INVALID", "path": "lab/config/FROZEN.sha256", "reason": f"Malformed line {number}"})
             continue
         digest, relative = match.groups()
         path = PurePosixPath(relative)

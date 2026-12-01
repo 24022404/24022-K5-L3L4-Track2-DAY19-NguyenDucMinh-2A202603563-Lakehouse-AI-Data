@@ -9,7 +9,7 @@ Complete the 7 numbered TODO functions across the 5 Core Milestones + Stretch v2
 - Stretch S1 (Integrated Drill): run_v2_to_v3_upgrade_drill
 
 Run smoke test anytime:
-    python3 src/template.py
+    python lab/src/template.py
 """
 
 from __future__ import annotations
