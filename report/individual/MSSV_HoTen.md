@@ -13,7 +13,7 @@
 
 ## 2. Tóm tắt cách làm
 
-Mô tả luồng làm bài, checkpoint đã hoàn thành và giới hạn của mô phỏng.
+Mô tả cách ghim run manifest, đọc snapshot, xóa logic/vật lý và cập nhật vector theo content hash trong Lab 19. Nêu checkpoint đã hoàn thành và giới hạn của engine JSON/JSONL, embedder bằng hash.
 
 ## 3. Kết quả và bằng chứng
 
@@ -39,9 +39,9 @@ Ghi hành vi quan sát được, lệnh kiểm tra, commit và đường dẫn l
 
 Ghi hành vi quan sát được, lệnh kiểm tra, commit và đường dẫn log. Giải thích bằng kết quả của bạn: Plan có 4 file, bỏ qua ít nhất 2 file và trả đúng CHUNK-COD-01A, CHUNK-COD-01B.
 
-### Stretch (nếu làm)
+### Stretch S1: v2→v3 (tùy chọn, +5)
 
-Ghi phần đã làm, lệnh và bằng chứng; nếu bỏ qua, ghi rõ.
+Nếu làm S1, dẫn log hai test stretch, snapshot 8/7 dòng, row ID và sidecar JSON mô phỏng deletion vector. Điểm +5 ghi riêng ngoài 100 điểm core; nếu bỏ qua, ghi rõ.
 
 ## 4. Quyết định kỹ thuật
 

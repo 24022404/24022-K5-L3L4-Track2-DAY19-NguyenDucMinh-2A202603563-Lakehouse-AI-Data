@@ -8,6 +8,10 @@ Buổi thực hành theo đề: 03/12/2026, 15:45–17:35 GMT+7 (110 phút); ki�
 Bạn hoàn thiện `lab/src/template.py` trên dữ liệu tổng hợp LogiX-VN, giữ kết quả tự kiểm và tự viết báo cáo `report/individual/MSSV_HoTen.md`. Trọng tâm là truy lại phiên bản dữ liệu, quan sát xóa logic/vật lý và chỉ tính lại vector cho nội dung đổi.
 Mỗi checkpoint có sản phẩm và dấu hiệu hoàn thành trong [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md). Điểm và bằng chứng nằm ở [docs/RUBRIC.md](docs/RUBRIC.md).
 
+## Phạm vi độc lập của bài
+
+Corpus v1, corpus v2, chunk thu hồi, engine lakehouse và kiểm thử của Lab 19 đều nằm trong repo này. Các phiên bản dữ liệu và manifest phục vụ time travel được tạo ngay trong bài; core dùng NumPy và pytest.
+
 ## Chuẩn bị và bắt đầu
 
 Repo đề bài: [K5-L3L4-Track2-Day19-Lakehouse-AI-Data](https://github.com/VinUni-AI20k/K5-L3L4-Track2-Day19-Lakehouse-AI-Data). Tải hoặc clone repo này trước khi thực hiện các bước bên dưới.
@@ -58,7 +62,7 @@ Xem [phạm vi và nguồn tham khảo](docs/references/README.md). Stretch v2�
 
 ## Nguồn cấu trúc
 
-Nguồn quy ước: [skeleton-lab](https://github.com/khvavuong/skeleton-lab) và [quy ước chung](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit). Dùng tên khóa K5, level L3/L4 và Track2 như Lab17; giữ số Day của đề.
+Nguồn quy ước: [skeleton-lab](https://github.com/khvavuong/skeleton-lab) và [quy ước chung](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit). Bài này dùng tên khóa K5, level L3/L4, Track2 và Day19 theo quy ước đã ghi trong đề.
 Tên repo đề bài là `K5-L3L4-Track2-Day19-Lakehouse-AI-Data` theo quy ước trên.
 
 

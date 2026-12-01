@@ -21,6 +21,6 @@ Thiếu hoặc sai hành vi/bằng chứng của tiêu chí nào thì không đ�
 S1 v2→v3: +5 khi cả hai test stretch đạt và giải thích được snapshot, row ID, sidecar xóa; ghi riêng dạng điểm chính/100 + bonus/5. Điểm CP5 được chuẩn hóa thành 15 để core đủ 100; stretch không còn nằm trong tổng điểm chính như bản gốc.
 Không tính phát biểu, giơ tay hay pitching thành điểm bonus của lab. Mức bonus của bài không vượt giới hạn +10 trong quy ước chung.
 
-## Điều kiện FROZEN như Lab17
+## Điều kiện FROZEN của Lab 19
 
 Sửa file khóa trong lab/config/FROZEN.sha256 hoặc sửa manifest để làm thay đổi phép đo/kiểm/chấm bị **0 điểm toàn bài**. Trước khi nộp chạy `python lab/tools/check_frozen.py`; pytest tự dừng nếu phát hiện thay đổi. TA phải đối chiếu bản phát hành tin cậy theo [docs/RULES.md](RULES.md). Việc kiểm hash không cộng điểm và không thay đổi tổng 100 điểm hoặc phần bonus của bài.

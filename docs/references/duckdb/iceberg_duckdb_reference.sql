@@ -50,7 +50,7 @@ SELECT * FROM logix_cat.logix.policy_chunks AT (VERSION => 1001);
 SELECT * FROM logix_cat.logix.policy_chunks AT (TIMESTAMP => TIMESTAMP '2026-12-02 16:10:00');
 
 -- -----------------------------------------------------------------------------
--- 4. Incremental Upsert with MERGE INTO (DuckDB iceberg 1.5.3+, pairs with N18)
+-- 4. Incremental Upsert with MERGE INTO (DuckDB iceberg 1.5.3+, policy updates within this Lakehouse example)
 -- -----------------------------------------------------------------------------
 MERGE INTO logix_cat.logix.policy_chunks AS target
 USING staging_policy_updates AS src
