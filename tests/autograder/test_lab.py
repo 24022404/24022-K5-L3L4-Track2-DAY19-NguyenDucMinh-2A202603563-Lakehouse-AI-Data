@@ -3,7 +3,7 @@ import math
 from pathlib import Path
 import pytest
 
-RAW_DATA_DIR = Path(__file__).resolve().parent.parent / "raw-data"
+RAW_DATA_DIR = Path(__file__).resolve().parents[2] / "raw-data"
 
 
 def test_m1_run_manifest_pins_snapshot_model_prompt_and_index(lab):

@@ -10,7 +10,7 @@ Snapshot xác định một phiên bản dữ liệu. Run manifest ghim snapshot
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Nạp corpus v1, ghi manifest, cập nhật v2 rồi đọc lại snapshot đã ghim từ manifest trên đĩa.
-3. Chạy `python -m pytest autograder -k m1 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m1 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Đọc được 1.5% ở snapshot cũ và 2.0% ở latest; current snapshot vẫn là v2.
 
@@ -23,7 +23,7 @@ DirectPathTableReader của lab chỉ đọc metadata. Catalog quản lý con tr
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Đọc trực tiếp, thử ghi trực tiếp và ghi thêm một chunk qua catalog.
-3. Chạy `python -m pytest autograder -k m2 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m2 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Direct path đọc 8 dòng và từ chối ghi; catalog ghi được dòng thứ 9, snapshot tiến lên.
 
@@ -36,7 +36,7 @@ Xóa logic làm dòng biến mất khỏi snapshot mới nhưng snapshot cũ v�
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Kiểm tra latest, snapshot cũ và file vật lý trước/sau logical delete, expire và cleanup.
-3. Chạy `python -m pytest autograder -k m3 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m3 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Sau delete: latest không có chunk, snapshot cũ và file vẫn còn. Sau expire: API qua catalog không đọc snapshot cũ. Sau cleanup: file thu hồi không còn.
 
@@ -49,7 +49,7 @@ Khóa (chunk_hash, model_id, dimension) cho biết một vector đã được t�
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Nhúng corpus v1 ở 64d, cập nhật v2 ở 64d rồi chuyển sang 128d; giữ dữ liệu vector cũ.
-3. Chạy `python -m pytest autograder -k m4 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m4 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Số lần gọi lần lượt là 8, 2 và 8; tổng 18 hàng vector, đồng thời có 64d và 128d.
 
@@ -62,10 +62,10 @@ Partition summary giúp bỏ qua file chắc chắn không phù hợp trước k
 
 1. Đọc dữ liệu và contract hàm trong template trước khi sửa.
 2. Tạo bốn file theo bưu cục; giải thích plan khi lọc HN-CG và vùng HN.
-3. Chạy `python -m pytest autograder -k m5 -q`, ghi kết quả và giải thích vào báo cáo.
+3. Chạy `python tools/test_lab.py tests/autograder -k m5 -q`, ghi kết quả và giải thích vào báo cáo.
 
 **Hoàn thành khi:** Plan có 4 file, bỏ qua ít nhất 2 file và trả đúng CHUNK-COD-01A, CHUNK-COD-01B.
 
 ## Stretch S1 — Tùy chọn
 
-Hoàn thiện TODO7 để mô phỏng nâng v2→v3, xóa một chunk và đọc được snapshot 8/7 dòng. Chạy `python -m pytest autograder -m stretch -q`. Bonus +5 nằm ngoài 100 điểm core.
+Hoàn thiện TODO7 để mô phỏng nâng v2→v3, xóa một chunk và đọc được snapshot 8/7 dòng. Chạy `python tools/test_lab.py tests/autograder -m stretch -q`. Bonus +5 nằm ngoài 100 điểm core.
