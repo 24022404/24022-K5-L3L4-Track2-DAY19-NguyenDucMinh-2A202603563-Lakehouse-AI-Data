@@ -6,7 +6,7 @@
 - MSSV: 2A202603563
 - Lớp: L3-Track2
 - Repo bài nộp: ducminhnwork/K5-L3L4-Track2-DAY19-NguyenDucMinh-2A202603563-Lakehouse-AI-Data
-- Commit được nộp: (điền mã commit CP5 từ `git log --oneline`)
+- Commit được nộp: 42b2c1e (CP5: implement M5)
 - Python, hệ điều hành và phiên bản dependency thực tế: Python 3.12, Windows, pytest 8.4.2, numpy 2.0.2
 
 ## 2. Tóm tắt cách làm
