@@ -138,12 +138,38 @@ def run_direct_vs_catalog_drill(warehouse_dir: Optional[Path] = None) -> Dict[st
         - catalog_count_after_write: int
         - catalog_snapshot_advanced: bool
     """
-    _ = warehouse_dir
+    catalog = LocalIcebergCatalog(_base_dir(warehouse_dir))
+    table = catalog.create_table("logix.policy_chunks", format_version=2)
+    snap_before, _ = table.append_rows(_load_corpus("logix_corpus_v1.json"))
+
+    # Đọc trực tiếp theo đường dẫn metadata: chỉ đọc, ghi bị chặn.
+    direct_reader = DirectPathTableReader(table.metadata_path)
+    direct_read_count = len(direct_reader.read_rows())
+    direct_write_blocked = False
+    try:
+        direct_reader.write_rows([{"chunk_id": "X", "text": "fail"}])
+    except PermissionError:
+        direct_write_blocked = True
+
+    # Ghi qua catalog: commit atomic, snapshot tiến lên.
+    cat_table = catalog.load_table("logix.policy_chunks")
+    extra = {
+        "doc_id": "POL-EXTRA-01",
+        "doc_version": 1,
+        "team": "dispatch",
+        "depot_id": "HN-CG",
+        "region": "HN-NORTH",
+        "chunk_id": "CHUNK-EXTRA-01",
+        "text": "Chunk bo sung de kiem tra ghi qua catalog.",
+    }
+    extra["chunk_hash"] = compute_chunk_hash(extra["text"])
+    snap_after, _ = cat_table.append_rows([extra])
+
     return {
-        "direct_read_count": 0,
-        "direct_write_blocked": False,
-        "catalog_count_after_write": 0,
-        "catalog_snapshot_advanced": False,
+        "direct_read_count": direct_read_count,
+        "direct_write_blocked": direct_write_blocked,
+        "catalog_count_after_write": len(cat_table.read_rows()),
+        "catalog_snapshot_advanced": snap_after > snap_before,
     }
 
 
